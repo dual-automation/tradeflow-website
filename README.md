@@ -1,2 +1,2 @@
 # tradeflow-website
-TradeFlow AI — Official Commercial Website | Powered by DualAutomation Technologies
+TradeFlow AI 360 — Official Commercial Website | Powered by DualAutomation Technologies
