@@ -6,7 +6,7 @@ const recipient = 'tradeflow@dualautomation.com';
 const port = Number(process.env.PORT || 4173);
 const origin = new URL(process.env.CONTACT_ORIGIN || `http://localhost:${port}`).origin;
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', xml: 'application/xml', txt: 'text/plain' };
-const fields = { name: 100, company: 120, email: 254, phone: 40, trade: 80, reason: 80, plan: 40, message: 4000 };
+const fields = { name: 100, company: 120, email: 254, phone: 40, trade: 80, reason: 80, plan: 40, service: 40, message: 4000 };
 const source = new URL('./', import.meta.url);
 const rate = new Map();
 let sending = 0;
@@ -66,7 +66,7 @@ async function contact(req, res) {
     if (!input || Array.isArray(input) || typeof input !== 'object' || input.website !== '') throw new Error('Invalid submission');
     data = Object.fromEntries(Object.entries(fields).map(([key, limit]) => {
       const value = input[key];
-      if (typeof value !== 'string' || value.length > limit || (!['phone', 'plan'].includes(key) && !value.trim())) throw new Error('Invalid field');
+      if (typeof value !== 'string' || value.length > limit || (!['phone', 'plan', 'service'].includes(key) && !value.trim())) throw new Error('Invalid field');
       return [key, value.trim()];
     }));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ||

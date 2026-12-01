@@ -2,7 +2,7 @@ const form = document.querySelector('#inquiry');
 const status = document.querySelector('#inquiry-status');
 const submit = form.querySelector('button[type="submit"]');
 const params = new URLSearchParams(location.search);
-for (const key of ['plan', 'trade', 'reason']) {
+for (const key of ['plan', 'service', 'trade', 'reason']) {
   const value = params.get(key);
   if (value && Array.from(form.elements[key].options).some(option => option.value === value)) {
     form.elements[key].value = value;
