@@ -12,3 +12,9 @@
 .support-panel form div { display:flex; gap:.5rem; }
 .support-panel input { flex:1; min-width:0; font:inherit; border:1px solid #b8c6d5; border-radius:6px; padding:.5rem; }
 .support-answer { padding:.4rem 0; }
+
+.skip-link { position:absolute; z-index:30; top:8px; left:8px; padding:.5rem 1rem; color:#fff; background:#193c65; transform:translateY(-150%); }
+.skip-link:focus { transform:translateY(0); }
+.pricing-title { font-size:32px; line-height:1.2; font-weight:500; }
+:where(button, input, select, textarea, summary, [tabindex="0"]):focus-visible { outline:3px solid #245b94; outline-offset:3px; }
+footer { padding-bottom:5rem; }
