@@ -22,11 +22,13 @@
 :where(button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid #327bc1; outline-offset: 3px; }
 .tradeflow-support .support-panel { max-height: min(65vh, 40rem); }
 .support-topics { max-height: 9rem; overflow: auto; padding: .25rem; }
-@media(max-width: 860px) {
+@media(max-width: 1180px) {
   .nav-enhanced:not(.menu-open) nav, .nav-enhanced:not(.menu-open) .nav-actions { display: none; }
   .nav-enhanced nav, .nav-enhanced .nav-actions { flex-basis: 100%; }
   .nav-enhanced nav { display: grid; grid-template-columns: 1fr 1fr; }
-  .nav-enhanced nav a { padding: .4rem 0; }
+  .nav-enhanced nav a { padding: .6rem 0; }
+  header { padding: 14px 5vw; }
+  .nav-toggle { min-height: 44px; margin-left: auto; }
 }
 @media(max-width: 760px) {
   .grid.two { grid-template-columns: 1fr; }
@@ -34,3 +36,8 @@
   .btn { padding: 10px 15px; }
   header { gap: 10px; }
 }
+
+img, video, iframe, input, select, textarea { max-width: 100%; }
+.grid > *, .hero > * { min-width: 0; }
+.card { overflow-wrap: anywhere; }
+#inquiry button:disabled { opacity: .65; cursor: default; }

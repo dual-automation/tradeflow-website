@@ -8,6 +8,15 @@ for (const key of ['plan', 'service', 'trade', 'reason']) {
     form.elements[key].value = value;
   }
 }
+fetch('/api/contact-status', { cache: 'no-store' })
+  .then(response => response.ok ? response.json() : null)
+  .then(readiness => {
+    if (readiness?.configured === true) {
+      submit.disabled = false;
+      status.textContent = '';
+    }
+  })
+  .catch(() => {});
 form.addEventListener('submit', async event => {
   event.preventDefault();
   submit.disabled = true;

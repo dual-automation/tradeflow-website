@@ -18,9 +18,14 @@ function json(res, status, payload, headers = {}) {
   res.end(JSON.stringify(payload));
 }
 
+function configuredMail() {
+  const { CONTACT_TENANT_ID: tenant, CONTACT_CLIENT_ID: client, CONTACT_CLIENT_SECRET: secret, CONTACT_SENDER: sender } = process.env;
+  return Boolean(tenant && /^[0-9a-f-]{36}$/i.test(tenant) && client && secret && sender);
+}
+
 async function sendInquiry(data, reference) {
   const { CONTACT_TENANT_ID: tenant, CONTACT_CLIENT_ID: client, CONTACT_CLIENT_SECRET: secret, CONTACT_SENDER: sender } = process.env;
-  if (!tenant || !/^[0-9a-f-]{36}$/i.test(tenant) || !client || !secret || !sender) return false;
+  if (!configuredMail()) return false;
   const tokenResponse = await fetch(`https://login.microsoftonline.com/${tenant}/oauth2/v2.0/token`, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
     body: new URLSearchParams({ client_id: client, client_secret: secret, scope: 'https://graph.microsoft.com/.default', grant_type: 'client_credentials' }),
@@ -107,6 +112,7 @@ async function contact(req, res) {
 
 createServer({ requestTimeout: 15000 }, async (req, res) => {
   const path = req.url?.split('?')[0];
+  if (path === '/api/contact-status' && req.method === 'GET') return json(res, 200, { configured: configuredMail() });
   if (path === '/api/contact') return contact(req, res);
   const name = path === '/' ? 'index.html' : path?.slice(1);
   const ext = name?.split('.').at(-1);
