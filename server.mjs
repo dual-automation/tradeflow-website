@@ -1,17 +1,24 @@
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { openContactRateLimiter } from './contact-rate-limit.mjs';
 
 const recipient = 'tradeflow@dualautomation.com';
 const port = Number(process.env.PORT || 4173);
 const origin = new URL(process.env.CONTACT_ORIGIN || `http://localhost:${port}`).origin;
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', xml: 'application/xml', txt: 'text/plain' };
-const fields = { name: 100, company: 120, email: 254, phone: 40, trade: 80, reason: 80, plan: 40, service: 40, message: 4000 };
+const fields = { name: 100, company: 120, position: 100, email: 254, phone: 40, trade: 80, reason: 80, plan: 40, service: 40, message: 4000 };
 const source = new URL('./', import.meta.url);
-const rate = new Map();
-let sending = 0;
-let windowStart = Date.now();
-let total = 0;
+const mailConfigured = Boolean(process.env.CONTACT_TENANT_ID && process.env.CONTACT_CLIENT_ID &&
+  process.env.CONTACT_CLIENT_SECRET && process.env.CONTACT_SENDER);
+let limiter;
+if (mailConfigured) {
+  try {
+    limiter = openContactRateLimiter(process.env.CONTACT_RATE_DB, process.env.CONTACT_RATE_KEY);
+  } catch {
+    process.stderr.write('Contact delivery unavailable: persistent rate limiter failed to initialize.\n');
+  }
+}
 
 function json(res, status, payload, headers = {}) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers });
@@ -33,7 +40,7 @@ async function sendInquiry(data, reference) {
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ message: {
       subject: `TradeFlow AI 360 website inquiry [${reference}]`,
-      body: { contentType: 'Text', content: Object.entries(data).map(([key, value]) => `${key}: ${value}`).join('\n') },
+      body: { contentType: 'Text', content: Object.entries(data).map(([key, value]) => `${key === 'position' ? 'Company role or position' : key}: ${value}`).join('\n') },
       toRecipients: [{ emailAddress: { address: recipient } }],
       replyTo: [{ emailAddress: { address: data.email } }],
     } }),
@@ -75,20 +82,16 @@ async function contact(req, res) {
     return json(res, 400, { error: 'Check your contact details and required fields.' });
   }
 
-  if (Date.now() - windowStart >= 15 * 60 * 1000) {
-    rate.clear();
-    total = 0;
-    windowStart = Date.now();
+  if (!limiter || !req.socket.remoteAddress) {
+    return json(res, 503, { error: 'Website delivery is unavailable in this preview. Please email us directly.' });
   }
-  const ip = req.socket.remoteAddress;
-  const count = rate.get(ip) || 0;
-  if (count >= 6 || total >= 35 || sending >= 4) {
-    return json(res, 429, { error: 'Too many requests. Please try again later or email us directly.' }, { 'Retry-After': '900' });
-  }
-  rate.set(ip, count + 1);
-  total++;
-  sending++;
   const reference = randomUUID();
+  try {
+    const retryAfter = limiter.reserve(reference, req.socket.remoteAddress);
+    if (retryAfter) return json(res, 429, { error: 'Too many requests. Please try again later or email us directly.' }, { 'Retry-After': String(retryAfter) });
+  } catch {
+    return json(res, 503, { error: 'Website delivery is temporarily unavailable. Please email us directly.' });
+  }
   try {
     if (!await sendInquiry(data, reference)) {
       return json(res, 503, { error: 'Website delivery is unavailable in this preview. Please email us directly.' });
@@ -98,7 +101,8 @@ async function contact(req, res) {
     process.stderr.write(`Contact delivery request failed: ${reference}\n`);
     return json(res, 502, { error: 'Delivery could not be confirmed. Please email us directly.' });
   } finally {
-    sending--;
+    try { limiter.finish(reference); }
+    catch { process.stderr.write(`Contact limiter could not release request: ${reference}\n`); }
   }
 }
 
