@@ -21,7 +21,7 @@ export const knowledge = [
       "founding",
       "introductory"
     ],
-    "answer": "Professional is $199/month and Growth is $399/month for the first 12 consecutive subscription months. Future standard targets are $299 and $599/month.",
+    "answer": "Professional is $199/month and Growth is $399/month for the first 12 consecutive subscription months. Future standard targets are $299/month and $599/month.",
     "source": "pricing.html#terms"
   },
   {
@@ -35,7 +35,7 @@ export const knowledge = [
       "award",
       "exclusive"
     ],
-    "answer": "Bring your own leads on either plan. Growth’s trade and territory matching and staff assistance are planned, subject to eligibility, project availability and authorized availability. Lead volume and awards are never guaranteed.",
+    "answer": "Bring your own leads on either plan. Growth’s trade and territory matching and staff assistance are planned, subject to eligibility, project availability and eligibility. Lead volume and awards are never guaranteed.",
     "source": "pricing.html#growth-opportunities"
   },
   {
