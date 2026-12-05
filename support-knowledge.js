@@ -21,7 +21,7 @@ export const knowledge = [
       "founding",
       "introductory"
     ],
-    "answer": "Professional is $149/month and Growth is $299/month for the first 12 consecutive subscription months. Future standard targets are $199 and $399/month.",
+    "answer": "Professional is $199/month and Growth is $399/month for the first 12 consecutive subscription months. Future standard targets are $299 and $599/month.",
     "source": "pricing.html#terms"
   },
   {
