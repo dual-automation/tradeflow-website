@@ -9,7 +9,7 @@ export const knowledge = [
       "plan",
       "subscription"
     ],
-    "answer": "Professional includes the complete contractor operating platform for businesses that source their own work. Growth includes the same core software with expanded account access, priority support and planned opportunity sourcing and business development assistance.",
+    "answer": "Professional includes the complete contractor operating platform for businesses that source their own work. Growth includes the same core software with expanded account access, advanced reporting, priority support and planned opportunity sourcing and business development assistance.",
     "source": "pricing.html"
   },
   {
@@ -21,7 +21,7 @@ export const knowledge = [
       "founding",
       "introductory"
     ],
-    "answer": "Professional is $149/month and Growth is $299/month for the first 12 consecutive subscription months. Future standard targets are $199 and $399/month.",
+    "answer": "Professional is $199/month and Growth is $399/month for the first 12 consecutive subscription months. Future standard targets are $299 and $599/month.",
     "source": "pricing.html#terms"
   },
   {
@@ -35,7 +35,7 @@ export const knowledge = [
       "award",
       "exclusive"
     ],
-    "answer": "Bring your own leads on either plan. Growth’s trade and territory matching and staff assistance are planned, subject to eligibility, project availability and redistribution rights. Lead volume and awards are never guaranteed.",
+    "answer": "Bring your own leads on either plan. Growth’s trade and territory matching and staff assistance are planned, subject to eligibility, project availability and authorized availability. Lead volume and awards are never guaranteed.",
     "source": "pricing.html#growth-opportunities"
   },
   {
