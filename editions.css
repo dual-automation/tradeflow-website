@@ -61,3 +61,5 @@
 @media(max-width:640px){.hero-columns,.workflow-grid{grid-template-columns:1fr}.electrical-feature{grid-template-columns:1fr}.feature-mark{display:none}.trade-illustration{min-height:148px}.tf-editions .edition-wrap{width:calc(100% - 36px)}}
 @media(max-width:330px){.trade-grid{grid-template-columns:1fr}.reel-label{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.tf-editions .trade-card{transition:none}}
+
+.field-feature{margin-top:16px;background:linear-gradient(125deg,#152c49,#1e5372);border-color:#668eac}.field-feature .feature-mark{background:linear-gradient(145deg,#77bcee25,#0c294499)}
