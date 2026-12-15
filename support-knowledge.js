@@ -9,7 +9,7 @@ export const knowledge = [
       "plan",
       "subscription"
     ],
-    "answer": "Professional includes the complete contractor operating platform for businesses that source their own work. Growth includes the same core software with expanded account access, advanced reporting, priority support and planned opportunity sourcing and business development assistance.",
+    "answer": "Professional includes the complete contractor operating platform for businesses that source their own work. Growth is coming soon and is planned to add expanded account access, advanced reporting, priority support, opportunity sourcing and business development assistance.",
     "source": "pricing.html"
   },
   {
@@ -21,7 +21,7 @@ export const knowledge = [
       "founding",
       "introductory"
     ],
-    "answer": "Professional is $199/month and Growth is $399/month for the first 12 consecutive subscription months. Future standard targets are $299/month and $599/month.",
+    "answer": "Professional launches first at $199/month for Founding Members for the first 12 consecutive subscription months. Its future standard target is $299/month. Growth is coming soon; pricing will be announced separately.",
     "source": "pricing.html#terms"
   },
   {
@@ -35,7 +35,7 @@ export const knowledge = [
       "award",
       "exclusive"
     ],
-    "answer": "Bring your own leads on either plan. Growth’s trade and territory matching and staff assistance are planned, subject to eligibility, project availability and eligibility. Lead volume and awards are never guaranteed.",
+    "answer": "Bring your own leads with Professional. Growth’s trade and territory matching and staff assistance are planned, subject to project availability and eligibility. Lead volume and awards are never guaranteed.",
     "source": "pricing.html#growth-opportunities"
   },
   {
@@ -46,7 +46,7 @@ export const knowledge = [
       "account access",
       "concurrent"
     ],
-    "answer": "Professional includes three users and one concurrent estimating job. Growth includes five users and two concurrent jobs. Additional users are $19/month each.",
+    "answer": "Professional includes three users and one concurrent estimating job. Additional Professional users are $19/month each. Five users and two concurrent jobs are planned for Growth.",
     "source": "pricing.html#terms"
   },
   {
@@ -97,7 +97,7 @@ export const knowledge = [
       "enterprise",
       "specialized assistance"
     ],
-    "answer": "Professional technical review and specialized services are optional on either plan, subject to availability, scope and separate pricing.",
+    "answer": "Professional technical review and specialized services are optional, subject to availability, scope and separate pricing.",
     "source": "pricing.html#services"
   },
   {
