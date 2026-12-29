@@ -21,7 +21,7 @@ export const knowledge = [
       "founding",
       "introductory"
     ],
-    "answer": "For the first 10 customers, Bid Professional is $199/month, Field is $79/month, and Field added to Bid is $49/month. Those prices are protected for 12 months. Standard prices are $299, $129 and $79. Bid includes 3 users and 30 AI bids a month. Field includes 10 people. Growth is coming soon.",
+    "answer": "For the first 10 customers, Bid Professional is $199/month, Field is $79/month, and Field added to Bid is $49/month. Those prices are protected for 12 months. Standard prices are $299, $129 and $79. Bid includes 3 users and 30 AI bids a month. Field includes 10 people and the time clock. Growth is coming soon.",
     "source": "pricing.html#terms"
   },
   {
