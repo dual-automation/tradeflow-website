@@ -21,7 +21,7 @@ export const knowledge = [
       "founding",
       "introductory"
     ],
-    "answer": "Professional launches first at $199/month for Founding Members for the first 12 consecutive subscription months. Its future standard target is $299/month. Growth is coming soon; pricing will be announced separately.",
+    "answer": "For the first 10 customers, Bid Professional is $199/month, Field is $79/month, and Field added to Bid is $49/month. Those prices are protected for 12 months. Standard prices are $299, $129 and $79. Bid includes 3 users and 30 AI bids a month. Field includes 10 people. Growth is coming soon.",
     "source": "pricing.html#terms"
   },
   {
@@ -50,7 +50,7 @@ export const knowledge = [
     "source": "pricing.html#terms"
   },
   {
-    "label": "Fair use",
+    "label": "AI bids",
     "words": [
       "fair use",
       "credit",
@@ -59,7 +59,7 @@ export const knowledge = [
       "unlimited",
       "processing"
     ],
-    "answer": "The core subscription has no customer-facing AI credit system or standard per-estimate pricing. AI processing is subject to fair-use and operational terms. Storage and acceptable-use terms apply independently. Customer-sourced opportunity records are unlimited. Project records are unlimited subject to applicable terms.",
+    "answer": "Bid includes 30 AI bids a month. If you need more, 10 extra cost $20 and can be used until the end of that month. Storage and acceptable-use terms apply independently. Customer-sourced opportunity records are unlimited. Project records are unlimited subject to applicable terms.",
     "source": "pricing.html#terms"
   },
   {

@@ -63,3 +63,4 @@
 @media(prefers-reduced-motion:reduce){.tf-editions .trade-card{transition:none}}
 
 .field-feature{margin-top:16px;background:linear-gradient(125deg,#152c49,#1e5372);border-color:#668eac}.field-feature .feature-mark{background:linear-gradient(145deg,#77bcee25,#0c294499)}
+.tf-editions .research-panel p+p{margin-top:12px}
