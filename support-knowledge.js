@@ -1,6 +1,6 @@
 export const knowledge = [
   {
-    "label": "Professional and Growth",
+    "label": "PLAN and Growth",
     "words": [
       "professional",
       "growth",
@@ -9,7 +9,7 @@ export const knowledge = [
       "plan",
       "subscription"
     ],
-    "answer": "Professional includes the complete contractor operating platform for businesses that source their own work. Growth is coming soon and is planned to add expanded account access, advanced reporting, priority support, opportunity sourcing and business development assistance.",
+    "answer": "PLAN is our bidding workspace, sold as the Professional plan, for electrical contractors who find their own work. Growth is coming soon and is planned to add expanded account access, advanced reporting, priority support, opportunity sourcing and business development assistance.",
     "source": "pricing.html"
   },
   {
@@ -21,7 +21,7 @@ export const knowledge = [
       "founding",
       "introductory"
     ],
-    "answer": "For the first 10 customers, Bid Professional is $199/month, Field is $79/month, and Field added to Bid is $49/month. Those prices are protected for 12 months. Standard prices are $299, $129 and $79. Bid includes 3 users and 30 AI bids a month. Field includes 10 people and the time clock. Growth is coming soon.",
+    "answer": "For the first 10 customers, PLAN is $199/month, BUILD is $79/month, and BUILD added to PLAN is $49/month. Those prices are protected for 12 months. Standard prices are $299, $129 and $79. PLAN includes 3 users and 30 AI bids a month. BUILD includes 10 people and the time clock. Growth is coming soon.",
     "source": "pricing.html#terms"
   },
   {
@@ -59,7 +59,7 @@ export const knowledge = [
       "unlimited",
       "processing"
     ],
-    "answer": "Bid includes 30 AI bids a month. If you need more, 10 extra cost $20 and can be used until the end of that month. Storage and acceptable-use terms apply independently. Customer-sourced opportunity records are unlimited. Project records are unlimited subject to applicable terms.",
+    "answer": "PLAN includes 30 AI bids a month. If you need more, 10 extra cost $20 and can be used until the end of that month. Storage and acceptable-use terms apply independently. Customer-sourced opportunity records are unlimited. Project records are unlimited subject to applicable terms.",
     "source": "pricing.html#terms"
   },
   {
@@ -71,9 +71,12 @@ export const knowledge = [
       "plumbing",
       "sitework",
       "concrete",
-      "mechanical"
+      "mechanical",
+      "roofing",
+      "foundation",
+      "field"
     ],
-    "answer": "TradeFlow is a multi-trade platform. Electrical is the initial specialized estimating discipline. Additional trade-specific engines are in development and will be described as available after validation and release.",
+    "answer": "BUILD works for every trade, with ready-made forms for electrical, HVAC, plumbing, sitework, foundations and roofing. PLAN is for electrical contractors today. PLAN editions for other trades are not available yet.",
     "source": "solutions.html"
   },
   {
