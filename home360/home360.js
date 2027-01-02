@@ -1,0 +1,46 @@
+// Interactive sample home: photoreal 360° rooms. Plain WebGL, no libraries. Every picture is a pre-rendered concept image.
+const FOV0 = 78, rad = Math.PI / 180;
+export async function home360(root, src, opts = {}) {
+  const D = await (await fetch(src)).json(), base = new URL('.', new URL(src, location.href)).href, q = s => root.querySelector(s);
+  root.classList.add('h360'); root.innerHTML = `<div class="h3-view" tabindex="0" role="application" aria-label="360 degree view. Drag or use the arrow keys to look around."><canvas></canvas><div class="h3-spots"></div><p class="h3-tag">Concept rendering of a sample home</p><p class="h3-hint">Drag to look around</p><div class="h3-load" role="status"></div></div><div class="h3-bar"><nav class="h3-rooms" aria-label="Rooms"></nav><div class="h3-fin" role="group"></div></div>`;
+  const view = q('.h3-view'), cv = q('canvas'), spots = q('.h3-spots'), load = q('.h3-load'), gl = cv.getContext('webgl', { antialias: false }), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let room = null, fin = D.finishes[0].id, yaw = 0, pitch = 0, fov = FOV0, mix = 1, drag = null, vy = 0, turn = 0, idle = !calm, need = true, now = null, old = null; const cache = new Map(), max = gl ? gl.getParameter(gl.MAX_TEXTURE_SIZE) : 0;
+  if (!gl) { root.classList.add('h3-flat'); load.remove(); }
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }; let U = {};
+  if (gl) {
+    const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision highp float;varying vec2 v;uniform sampler2D A,B;uniform vec2 f;uniform float y,p,m;const float P=3.14159265;void main(){vec3 d=normalize(vec3(v.x*f.x,v.y*f.y,-1.));float c=cos(p),s=sin(p);d=vec3(d.x,d.y*c-d.z*s,d.y*s+d.z*c);float a=atan(d.x,-d.z)+y;vec2 u=vec2(fract(a/(2.*P)+.5),.5-asin(clamp(d.y,-1.,1.))/P);vec3 k=texture2D(A,u).rgb;if(m<1.)k=mix(texture2D(B,u).rgb,k,m);gl_FragColor=vec4(k,1.);}'));
+    gl.linkProgram(p); gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); const at = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+    for (const k of ['A', 'B', 'f', 'y', 'p', 'm']) U[k] = gl.getUniformLocation(p, k); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
+  }
+  const file = (r, f) => base + (r.finishes ? r.img.replace('{f}', f) : r.img).replace('{w}', gl && max >= 4096 && !opts.small && Math.max(innerWidth, innerHeight) * devicePixelRatio > 900 ? D.sizes.at(-1) : D.sizes[0]);
+  const picture = u => { if (!cache.has(u)) cache.set(u, new Promise((ok, no) => { const i = new Image(); i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = () => { cache.delete(u); no(new Error('missing ' + u)); }; i.src = u; })); return cache.get(u); };
+  const texture = i => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, i); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
+  let ticket = 0;
+  async function show(id, f = fin, keep = false) {
+    const r = D.rooms.find(x => x.id === id), my = ++ticket; load.textContent = 'Loading'; root.classList.add('busy'); let i;
+    try { i = await picture(file(r, f)); } catch { if (my === ticket) { load.textContent = 'This view did not load. Tap the room to try again.'; } return false; }
+    if (my !== ticket) return false; const first = !room, moved = room !== r; room = r; fin = f; root.classList.remove('busy'); load.textContent = '';
+    if (moved && !keep) { yaw = r.look * rad; pitch = 0; fov = FOV0; }
+    if (gl) { if (old) gl.deleteTexture(old); old = now; now = texture(i); mix = first || calm || !old ? 1 : 0; } else { view.style.backgroundImage = `url(${i.src})`; }
+    q('.h3-rooms').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.room === id)); const cur = q('.h3-rooms [aria-pressed=true]'); cur && q('.h3-rooms').scrollTo({ left: cur.offsetLeft - 60, behavior: calm ? 'auto' : 'smooth' });
+    const box = q('.h3-fin'); box.hidden = !r.finishes; box.setAttribute('aria-label', D.finishTitle); if (r.finishes) box.innerHTML = `<span>${D.finishTitle}</span>` + D.finishes.map(x => `<button data-fin="${x.id}" aria-pressed="${x.id === fin}"><i style="background:${x.color}"></i>${x.name}</button>`).join('');
+    spots.innerHTML = r.go.map(g => `<button data-room="${g.to}" data-dir="${g.dir}" data-down="${g.down ?? 12}"><i></i>${D.rooms.find(x => x.id === g.to).name}</button>`).join(''); need = true; for (const g of r.go) picture(file(D.rooms.find(x => x.id === g.to), fin)).catch(() => {}); root.dispatchEvent(new CustomEvent('room', { detail: { room: id, finish: fin } })); return true;
+  }
+  function draw(t) {
+    requestAnimationFrame(draw); if (!room || document.hidden) return; const w = view.clientWidth, h = view.clientHeight, r = Math.min(devicePixelRatio, 2), dt = Math.min(0.05, (t - (draw.t ?? t)) / 1000); draw.t = t;
+    if (idle && !drag && seen) { yaw += dt * 0.045; need = true; } if (!drag && Math.abs(vy) > 1e-4) { yaw += vy; vy *= 0.92; need = true; } if (turn) { yaw += turn * dt * 1.3; need = true; } if (mix < 1) { mix = Math.min(1, mix + dt * 2.2); need = true; if (mix === 1 && old) { gl.deleteTexture(old); old = null; } }
+    if (gl && (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r))) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); gl.viewport(0, 0, cv.width, cv.height); need = true; } if (!need) return; need = false;
+    const long = Math.tan(fov * rad / 2), fx = w >= h ? long : long * w / h * 1.25, fy = fx * h / w; root.dataset.yaw = (((yaw / rad) % 360 + 360) % 360).toFixed(1);
+    if (gl) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, now); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, old ?? now); gl.uniform2f(U.f, fx, fy); gl.uniform1f(U.y, yaw); gl.uniform1f(U.p, pitch); gl.uniform1f(U.m, mix * mix * (3 - 2 * mix)); gl.drawArrays(gl.TRIANGLES, 0, 3); } else view.style.backgroundPositionX = `${((yaw / (2 * Math.PI) + 0.5) % 1 + 1) % 1 * 100}%`;
+    for (const b of spots.children) { const a = b.dataset.dir * rad - yaw, e = -b.dataset.down * rad, x = Math.sin(a) * Math.cos(e), y0 = Math.sin(e), z0 = -Math.cos(a) * Math.cos(e), c = Math.cos(-pitch), s = Math.sin(-pitch), y = y0 * c - z0 * s, z = y0 * s + z0 * c, on = z < -0.1, sx = (x / -z / fx + 1) / 2 * w, sy = (1 - y / -z / fy) / 2 * h; const ok = on && sx > 20 && sx < w - 20 && sy > 20 && sy < h - 20; b.hidden = !ok; if (ok) b.style.transform = `translate(${sx}px,${sy}px) translate(-50%,-50%)`; }
+  }
+  const stop = () => { idle = false; q('.h3-hint')?.remove(); }; let seen = true; new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(view);
+  view.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; stop(); drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; vy = 0; view.setPointerCapture(e.pointerId); });
+  view.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const k = 2 * Math.tan(fov * rad / 2) / Math.max(view.clientWidth, view.clientHeight), dx = (e.clientX - drag.x) * k; yaw -= dx; vy = calm ? 0 : -dx * 0.6; if (e.pointerType === 'mouse') pitch = Math.max(-1.1, Math.min(1.1, pitch + (e.clientY - drag.y) * k)); drag.x = e.clientX; drag.y = e.clientY; need = true; });
+  for (const k of ['pointerup', 'pointercancel']) view.addEventListener(k, () => { drag = null; });
+  view.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { turn = k; stop(); e.preventDefault(); } if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { pitch = Math.max(-1.1, Math.min(1.1, pitch + (e.key === 'ArrowUp' ? 0.07 : -0.07))); need = true; stop(); e.preventDefault(); } }); view.addEventListener('keyup', () => { turn = 0; }); view.addEventListener('blur', () => { turn = 0; });
+  root.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stop(); if (b.dataset.room) { if (room?.id === b.dataset.room) { yaw = room.look * rad; pitch = vy = 0; need = true; } else show(b.dataset.room); view.focus({ preventScroll: true }); } else if (b.dataset.fin) show(room.id, b.dataset.fin, true).then(() => q(`[data-fin=${b.dataset.fin}]`)?.focus({ preventScroll: true })); });
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); }); cv.addEventListener('webglcontextrestored', () => location.reload());
+  q('.h3-rooms').innerHTML = D.rooms.map(r => `<button data-room="${r.id}" aria-pressed="false">${r.name}</button>`).join(''); await show(opts.start ?? D.rooms[0].id); requestAnimationFrame(draw); return { show };
+}
