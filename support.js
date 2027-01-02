@@ -1,5 +1,5 @@
 // Ask TradeFlow: a small question-and-answer guide. Answers come only from support-knowledge.js. Nothing typed here is sent or saved.
-import { knowledge, starters, find } from './support-knowledge.js';
+import { knowledge, starters, find } from './support-knowledge.js?v=3';
 const by = id => knowledge.find(e => e.id === id), el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
 const first = starters[page === 'index' ? 'home' : page === 'electrical' || page === 'experience' ? 'electrical' : page === 'visualize' ? 'builder' : page === 'pricing' ? 'pricing' : ['hvac', 'plumbing', 'sitework', 'foundations', 'roofing', 'field'].includes(page) ? 'trade' : 'home'];
