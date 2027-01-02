@@ -1,43 +1,20 @@
-import { knowledge } from './support-knowledge.js';
-
-const widget = document.createElement('aside');
-widget.className = 'tradeflow-support';
-widget.setAttribute('aria-label', 'TradeFlow AI 360 support');
-widget.innerHTML = `<details><summary class="btn">Ask TradeFlow</summary>
-<div class="support-panel"><h2>TradeFlow AI 360 Support</h2>
-<p>Ask about plans, electrical estimating, or project workflows. Keep private project details out of the chat.</p>
-<div class="support-topics" aria-label="Support topics"></div>
-<form><label for="support-question">Ask a product question</label><div><input id="support-question" maxlength="250" required><button class="btn" type="submit">Ask</button></div></form>
-<div class="support-answer" aria-live="polite"></div>
-<a href="contact.html">Contact human support</a></div></details>`;
-document.body.append(widget);
-const answer = widget.querySelector('.support-answer');
-function show(entry) {
-  const message = document.createElement('p');
-  message.textContent = entry?.answer ?? 'This guide has no match. Contact our team for help with your question.';
-  answer.replaceChildren(message);
-  if (entry) {
-    const link = document.createElement('a');
-    link.href = entry.source;
-    link.textContent = 'View details';
-    answer.append(link);
-  }
-}
-for (const entry of knowledge) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'btn secondary';
-  button.textContent = entry.label;
-  button.addEventListener('click', () => show(entry));
-  widget.querySelector('.support-topics').append(button);
-}
-widget.querySelector('form').addEventListener('submit', event => {
-  event.preventDefault();
-  const query = widget.querySelector('input').value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  if (!query) return show();
-  const matches = knowledge.map(entry => ({
-    entry, score: entry.words.filter(word => new RegExp(`\\b${word}(?:s|es)?\\b`).test(query))
-      .reduce((score, word) => score + word.split(' ').length ** 2, 0),
-  })).sort((left, right) => right.score - left.score);
-  show(matches[0].score > (matches[1]?.score ?? 0) ? matches[0].entry : undefined);
-});
+// Ask TradeFlow: a small question-and-answer guide. Answers come only from support-knowledge.js. Nothing typed here is sent or saved.
+import { knowledge, starters, find } from './support-knowledge.js';
+const by = id => knowledge.find(e => e.id === id), el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
+const first = starters[page === 'index' ? 'home' : page === 'electrical' || page === 'experience' ? 'electrical' : page === 'visualize' ? 'builder' : page === 'pricing' ? 'pricing' : ['hvac', 'plumbing', 'sitework', 'foundations', 'roofing', 'field'].includes(page) ? 'trade' : 'home'];
+const box = el('aside', 'ask'); box.setAttribute('aria-label', 'Ask TradeFlow');
+box.innerHTML = `<button class="ask-open" type="button" aria-expanded="false" aria-controls="ask-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span>Ask TradeFlow</span></button>
+<section class="ask-panel" id="ask-panel" role="dialog" aria-labelledby="ask-title" hidden><header><img src="logo-symbol.svg" alt="" width="34" height="34"><div><h2 id="ask-title">Ask TradeFlow</h2><p>Quick answers about our products</p></div><button class="ask-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="ask-log" role="log" aria-live="polite" tabindex="0" aria-label="Questions and answers"></div>
+<form><label class="ask-hide" for="ask-q">Your question</label><input id="ask-q" maxlength="200" autocomplete="off" placeholder="Type a question"><button class="btn" type="submit">Ask</button></form><p class="ask-foot">Automated answers. <a href="contact.html">Contact our team</a></p></section>`;
+document.body.append(box);
+const open = box.querySelector('.ask-open'), panel = box.querySelector('.ask-panel'), log = box.querySelector('.ask-log'), input = box.querySelector('input');
+const bring = n => { log.scrollTop = n.offsetTop - log.offsetTop - 12; };
+function picks(ids) { log.querySelectorAll('.ask-picks').forEach(n => n.remove()); const row = el('div', 'ask-picks'); for (const id of ids) { const b = el('button', '', by(id).q); b.type = 'button'; b.addEventListener('click', () => { said(by(id).q); reply(by(id)); }); row.append(b); } log.append(row); }
+function said(text) { const n = el('p', 'ask-me', text); log.append(n); return n; }
+function reply(e) { const n = el('div', 'ask-it'); n.append(el('p', '', e.answer)); const links = el('div', 'ask-links'); for (const [t, h] of [e.link, ...(e.more ?? [])]) { const a = el('a', '', t); a.href = h; a.addEventListener('click', () => show(false)); links.append(a); } n.append(links); log.append(n); picks(e.next); bring(n.previousElementSibling); if (!panel.contains(document.activeElement)) input.focus({ preventScroll: true }); }
+function note(text, ids) { const n = el('div', 'ask-it'); n.append(el('p', '', text)); log.append(n); picks(ids); if (n.previousElementSibling) bring(n.previousElementSibling); return n; }
+function show(on) { panel.hidden = !on; open.setAttribute('aria-expanded', on); box.classList.toggle('on', on); if (on) { if (!log.children.length) note('Hi. What would you like to know?', first); if (matchMedia('(hover:hover)').matches) input.focus(); else box.querySelector('.ask-close').focus(); } else if (box.contains(document.activeElement) || document.activeElement === document.body) open.focus(); }
+open.addEventListener('click', () => show(panel.hidden)); box.querySelector('.ask-close').addEventListener('click', () => show(false)); panel.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
+box.querySelector('form').addEventListener('submit', ev => { ev.preventDefault(); const q = input.value.trim(); if (!q) return; input.value = ''; said(q); const r = find(q); if (r.hit) reply(r.hit); else if (r.choices) note('Is it one of these?', r.choices.map(x => x.id)); else { const n = note('I don’t have an answer for that one. Our team can help.', first); const a = el('a', '', 'Contact us'); a.href = 'contact.html'; const l = el('div', 'ask-links'); l.append(a); n.append(l); } });

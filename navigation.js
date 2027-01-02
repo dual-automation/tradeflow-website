@@ -26,7 +26,7 @@ syncNavigation();
   button.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M5 14l7-7 7 7M12 7v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const style = document.createElement('style'); style.textContent = '.tf-back-top{position:fixed;bottom:calc(1rem + env(safe-area-inset-bottom,0px));left:calc(1rem + env(safe-area-inset-left,0px));z-index:19;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid #79a1ff;border-radius:12px;background:#082185;color:#fff;box-shadow:0 3px 14px #1455ee40;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}.tf-back-top[hidden]{display:none}.tf-back-top:focus-visible{outline:3px solid #79a1ff;outline-offset:3px}.tf-back-top:active{transform:scale(.96)}@media(hover:hover){.tf-back-top:hover{transform:translateY(-3px);background:#0d2dad;box-shadow:0 5px 18px #1455ee77}}@media(prefers-reduced-motion:reduce){.tf-back-top{transition:none;transform:none!important}}';
   document.head.append(style); document.body.append(button);
-  const sync = () => { const support = document.querySelector('.tradeflow-support'); button.hidden = window.scrollY < 360 || Boolean(support && support.open); };
+  const sync = () => { button.hidden = window.scrollY < 360; };
   window.addEventListener('scroll', sync, {passive:true}); document.addEventListener('toggle', sync, true);
   button.addEventListener('click', () => {window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}); sync();
 })();

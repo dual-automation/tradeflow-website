@@ -1,161 +1,43 @@
+// Every answer restates what the site already says. Change a price or a status here whenever it changes on the site.
+// words: single words or phrases. A longer phrase counts for more. q: the question shown as a suggestion.
 export const knowledge = [
-  {
-    "label": "PLAN and Growth",
-    "words": [
-      "professional",
-      "growth",
-      "compare",
-      "difference",
-      "plan",
-      "subscription"
-    ],
-    "answer": "PLAN is our bidding workspace, sold as the Professional plan, for electrical contractors who find their own work. Growth is coming soon and is planned to add expanded account access, advanced reporting, priority support, opportunity sourcing and business development assistance.",
-    "source": "pricing.html"
-  },
-  {
-    "label": "Founding Member pricing",
-    "words": [
-      "price",
-      "pricing",
-      "cost",
-      "founding",
-      "introductory"
-    ],
-    "answer": "For the first 10 customers, PLAN is $199/month, BUILD is $79/month, and BUILD added to PLAN is $49/month. Those prices are protected for 12 months. Standard prices are $299, $129 and $79. PLAN includes 3 users and 30 AI bids a month. BUILD includes 10 people and the time clock. Growth is coming soon.",
-    "source": "pricing.html#terms"
-  },
-  {
-    "label": "Construction opportunities",
-    "words": [
-      "lead",
-      "leads",
-      "territory",
-      "match",
-      "opportunity",
-      "award",
-      "exclusive"
-    ],
-    "answer": "Bring your own leads with Professional. Growth’s trade and territory matching and staff assistance are planned, subject to project availability and eligibility. Lead volume and awards are never guaranteed.",
-    "source": "pricing.html#growth-opportunities"
-  },
-  {
-    "label": "Users and capacity",
-    "words": [
-      "user",
-      "seat",
-      "account access",
-      "concurrent"
-    ],
-    "answer": "Professional includes three users and one concurrent estimating job. Additional Professional users are $19/month each. Five users and two concurrent jobs are planned for Growth.",
-    "source": "pricing.html#terms"
-  },
-  {
-    "label": "AI bids",
-    "words": [
-      "fair use",
-      "credit",
-      "per estimate",
-      "storage",
-      "unlimited",
-      "processing"
-    ],
-    "answer": "PLAN includes 30 AI bids a month. If you need more, 10 extra cost $20 and can be used until the end of that month. Storage and acceptable-use terms apply independently. Customer-sourced opportunity records are unlimited. Project records are unlimited subject to applicable terms.",
-    "source": "pricing.html#terms"
-  },
-  {
-    "label": "Trades",
-    "words": [
-      "trade",
-      "electrical",
-      "hvac",
-      "plumbing",
-      "sitework",
-      "concrete",
-      "mechanical",
-      "roofing",
-      "foundation",
-      "field"
-    ],
-    "answer": "BUILD works for every trade, with ready-made forms for electrical, HVAC, plumbing, sitework, foundations and roofing. PLAN is for electrical contractors today. PLAN editions for other trades are not available yet.",
-    "source": "solutions.html"
-  },
-  {
-    "label": "Onboarding",
-    "words": [
-      "onboarding",
-      "register",
-      "launch access",
-      "enroll",
-      "sign up"
-    ],
-    "answer": "Request launch access and discuss availability, registration and onboarding with the TradeFlow team.",
-    "source": "contact.html?reason=Registration%20and%20onboarding"
-  },
-  {
-    "label": "Optional professional services",
-    "words": [
-      "technical review",
-      "estimate review",
-      "professional services",
-      "enterprise",
-      "specialized assistance"
-    ],
-    "answer": "Professional technical review and specialized services are optional, subject to availability, scope and separate pricing.",
-    "source": "pricing.html#services"
-  },
-  {
-    "label": "Technical support",
-    "words": [
-      "technical support",
-      "login",
-      "log in",
-      "password",
-      "error"
-    ],
-    "answer": "Use the Log in link for the contractor workspace. For support, share the affected page and a brief description. Keep passwords and verification codes private.",
-    "source": "contact.html?reason=Technical%20support"
-  },
-  {
-    "label": "Billing and cancellation",
-    "words": [
-      "bill",
-      "billing",
-      "cancel",
-      "renewal",
-      "setup fee",
-      "annual contract"
-    ],
-    "answer": "Subscriptions bill monthly, without setup fees or an annual commitment. Cancel before the next billing cycle under applicable terms.",
-    "source": "pricing.html#terms"
-  },
-  {
-    "label": "Talk to a person",
-    "words": [
-      "human",
-      "sales",
-      "demo",
-      "support",
-      "contact",
-      "person"
-    ],
-    "answer": "Contact the TradeFlow team to discuss availability, plan selection, a demonstration or technical support.",
-    "source": "contact.html"
-  },
-  {
-    "label": "Platform features",
-    "words": [
-      "estimate",
-      "estimating",
-      "platform",
-      "bid intelligence",
-      "proposal",
-      "scope",
-      "pro forma",
-      "change order",
-      "dashboard",
-      "features"
-    ],
-    "answer": "TradeFlow connects the Proposal Pipeline, Bid Intelligence, contractor-branded proposals, Project Master, the Project AI Assistant and Executive Dashboard. Contractors review and approve outputs before submission.",
-    "source": "platform.html"
-  }
+  { id: 'what', q: 'What is TradeFlow AI 360?', words: ['tradeflow', 'what is this', 'what does tradeflow', 'what do you do', 'overview', 'about', 'how it works', 'how does it work', 'products', 'explain'], answer: 'TradeFlow AI 360 is software for contractors and home builders. PLAN handles takeoff and estimating for electrical contractors. BUILD runs crews and jobs for every trade. VISUALIZE lets home buyers see the home and choose finishes, and it is still in development.', link: ['See all three', 'index.html#products'], next: ['which', 'price', 'start'] },
+  { id: 'which', q: 'Which product is right for me?', words: ['which', 'right for me', 'need', 'recommend', 'should i', 'best for', 'start with', 'difference', 'compare', 'versus'], answer: 'Running crews in any trade? Start with BUILD. Bidding electrical work? Start with PLAN, and add BUILD for jobs you win. Building homes? See VISUALIZE. Each one works on its own.', link: ['Find your trade', 'index.html#trades'], next: ['trades', 'builder', 'together'] },
+  { id: 'price', q: 'How much does it cost?', words: ['price', 'pricing', 'cost', 'how much', 'founding', 'monthly', 'per month', 'rate', 'fee', 'expensive', 'afford'], answer: 'For the first 10 customers, PLAN is $199/month and BUILD is $79/month. BUILD added to PLAN is $49/month. Those prices are protected for 12 months. Standard prices are $299, $129 and $79. VISUALIZE is not for sale yet.', link: ['See pricing', 'pricing.html'], next: ['included', 'yearly', 'billing'] },
+  { id: 'included', q: 'How many people are included?', words: ['user', 'seat', 'people', 'employee', 'included', 'include', 'extra user', 'extra people', 'crew size', 'team', 'how many'], answer: 'BUILD includes 10 people, and extra people are $5/month each. PLAN includes 3 users and 30 AI bids a month. Extra PLAN users are $19/month each.', link: ['See pricing', 'pricing.html'], next: ['aibids', 'yearly'] },
+  { id: 'yearly', q: 'Can I pay yearly?', words: ['yearly', 'annual', 'annually', 'year', 'discount', '12 months', 'two months free'], answer: 'Yes. Pay for 10 months and get 12. At founding prices, PLAN is $1,990/year, BUILD is $790/year, and PLAN with BUILD is $2,480/year.', link: ['See pricing', 'pricing.html'], next: ['billing', 'start'] },
+  { id: 'billing', q: 'Is there a contract or setup fee?', words: ['bill', 'billing', 'cancel', 'cancellation', 'renewal', 'setup fee', 'setup', 'contract required', 'commitment', 'refund', 'long term'], answer: 'There is no setup fee and no annual commitment. Monthly plans can be canceled before the next billing cycle, under the subscription terms. For a question about your own bill, contact our team.', link: ['Read the terms', 'pricing.html#terms'], next: ['price', 'person'] },
+  { id: 'start', q: 'How do I get started?', words: ['start', 'started', 'sign up', 'signup', 'register', 'access', 'request access', 'onboarding', 'enroll', 'buy', 'purchase', 'subscribe', 'join', 'trial', 'free trial'], answer: 'Request access and our team will follow up about availability and setup. Want a look first? You can try a sample BUILD job now with no sign-up.', link: ['Try BUILD', 'field.html#try'], next: ['demo', 'price', 'person'] },
+  { id: 'demo', q: 'Can I try it first?', words: ['demo', 'try', 'try it', 'test', 'sample', 'example', 'preview', 'video', 'see it', 'show me', 'walkthrough', 'screenshot'], answer: 'Yes. Tap through a sample day in BUILD, read a sample electrical bid, or walk the VISUALIZE sample home. No sign-up is needed.', link: ['Try BUILD', 'field.html#try'], more: [['Sample bid', 'experience.html'], ['Sample home', 'visualize.html#sample-home']], next: ['start', 'price'] },
+  { id: 'build', q: 'What does BUILD do?', words: ['build', 'crew', 'job', 'field app', 'job management', 'crew management', 'run the job', 'daily log', 'photo', 'material', 'form', 'inbox', 'incident'], answer: 'BUILD runs the job from the phone: time clock, daily logs, photos, schedules, material requests, trade forms and extra work. The office gets one inbox, one schedule and timesheets.', link: ['See BUILD', 'field.html'], next: ['extra', 'clock', 'offline'] },
+  { id: 'extra', q: 'How does extra work get approved?', words: ['extra', 'extra work', 'change order', 'approve', 'approval', 'customer approve', 'not on the drawings', 'get paid', 'unbilled', 'additional work', 'customer link'], answer: 'In BUILD, the crew writes up the extra and the office sends the customer a private link. The customer reads it, enters their name and approves it, with no account. The approved wording is kept. Price is agreed separately.', link: ['See BUILD', 'field.html'], next: ['build', 'clock'] },
+  { id: 'clock', q: 'Does it track time and payroll?', words: ['time', 'clock', 'time clock', 'timesheet', 'timecard', 'payroll', 'hours', 'overtime', 'clock in', 'quickbooks', 'export'], answer: 'BUILD tracks time by job, with breaks and job changes. The office checks the week, approves it and exports regular and overtime hours to Excel. BUILD does not run payroll itself.', link: ['See BUILD', 'field.html'], next: ['schedule', 'offline'] },
+  { id: 'schedule', q: 'Can I schedule my crews?', words: ['schedule', 'scheduling', 'calendar', 'dispatch', 'assign', 'time off', 'vacation'], answer: 'Yes. BUILD shows who is on which job each day, on every crew member’s phone. People can ask for time off, and leads see who is away when they schedule.', link: ['See BUILD', 'field.html'], next: ['clock', 'build'] },
+  { id: 'offline', q: 'Does it work without a signal?', words: ['offline', 'signal', 'no signal', 'internet', 'wifi', 'service', 'reception', 'basement', 'connection'], answer: 'Yes. BUILD saves crew entries on the phone and sends them when it is back online.', link: ['See BUILD', 'field.html'], next: ['phone', 'spanish'] },
+  { id: 'phone', q: 'What phones does it work on?', words: ['phone', 'iphone', 'android', 'app store', 'google play', 'download', 'install', 'tablet', 'ipad', 'mobile', 'computer', 'browser'], answer: 'BUILD works on iPhone, Android and computers. There is nothing to get from an app store. Open it in the browser and add it to your home screen.', link: ['See BUILD', 'field.html'], next: ['offline', 'spanish'] },
+  { id: 'spanish', q: 'Is it available in Spanish?', words: ['spanish', 'espanol', 'español', 'language', 'bilingual', 'english', 'habla', 'translate'], answer: 'Yes. Each person picks English or Spanish for the BUILD crew screens. What people type stays in the language they typed it.', link: ['See BUILD', 'field.html'], next: ['offline', 'build'] },
+  { id: 'trades', q: 'Which trades do you support?', words: ['trade', 'electrical', 'electrician', 'hvac', 'mechanical', 'plumbing', 'plumber', 'sitework', 'excavation', 'concrete', 'foundation', 'roofing', 'roofer', 'my trade'], answer: 'BUILD works for every trade, with ready-made forms for electrical, HVAC, plumbing, sitework, foundations and roofing. PLAN is for electrical contractors today. Other trades are not available in PLAN yet.', link: ['Find your trade', 'index.html#trades'], next: ['build', 'plan'] },
+  { id: 'plan', q: 'What does PLAN do?', words: ['plan', 'estimate', 'estimating', 'estimator', 'bid', 'bidding', 'proposal', 'scope', 'invitation', 'pipeline', 'professional'], answer: 'PLAN keeps electrical bids in one place: invitations, plans, addenda and deadlines, then the estimate, scope review and proposal. Your team reviews and approves everything before it goes out.', link: ['See PLAN', 'electrical.html'], next: ['takeoff', 'aibids', 'demo'] },
+  { id: 'takeoff', q: 'Is AI Takeoff available?', words: ['takeoff', 'take off', 'ai takeoff', 'count symbols', 'count', 'measure', 'quantities', 'blueprint', 'drawing'], answer: 'Not yet. AI Takeoff is in private testing and is not for sale. PLAN’s estimating, bid review and proposals are available to electrical contractors today.', link: ['See PLAN', 'electrical.html'], next: ['plan', 'aibids'] },
+  { id: 'aibids', q: 'What is an AI bid?', words: ['ai bid', 'credit', 'per estimate', '30 ai bids', 'limit', 'run out', 'unlimited', 'storage', 'fair use'], answer: 'PLAN includes 30 AI bids a month. Ten extra cost $20 and can be used until the end of that month. Unused AI bids do not carry over.', link: ['See pricing', 'pricing.html'], next: ['accuracy', 'plan'] },
+  { id: 'accuracy', q: 'Who checks the AI’s work?', words: ['accurate', 'accuracy', 'trust', 'mistake', 'wrong', 'check the ai', 'who checks', 'review', 'artificial intelligence', 'guarantee', 'reliable'], answer: 'You do. AI work in PLAN is a starting point. Your team reviews the scope, quantities and price, and approves them before anything goes to a customer.', link: ['See PLAN', 'electrical.html'], next: ['plan', 'takeoff'] },
+  { id: 'builder', q: 'What do you have for home builders?', words: ['builder', 'i build', 'house', 'home builder', 'homebuilder', 'residential', 'new home', 'homes', 'visualize', 'buyer', 'home buyer', 'finish', 'finishes', 'selection', 'rendering', '3d'], answer: 'VISUALIZE. Buyers see the home and choose finishes before you build it, and the price difference updates as they choose. Nothing is final until you approve. It is in development and not for sale yet.', link: ['See VISUALIZE', 'visualize.html'], next: ['viswhen', 'visprice', 'demo'] },
+  { id: 'viswhen', q: 'When will VISUALIZE be ready?', words: ['when', 'when will', 'visualize ready', 'visualize available', 'launch', 'release', 'release date', 'coming soon', 'waitlist', 'updates'], answer: 'There is no release date yet. Ask for updates and we will tell you when VISUALIZE is ready. You can watch the demo and walk the sample home today.', link: ['Get updates', 'contact.html?plan=visualize&trade=Home%20builder&reason=Product%20updates'], next: ['builder', 'demo'] },
+  { id: 'visprice', q: 'What will VISUALIZE cost?', words: ['visualize cost', 'visualize price', 'visualize pricing', 'how much is visualize', 'how much visualize', 'price of visualize', 'cost of visualize', 'visualize monthly'], answer: 'We have not announced a price for VISUALIZE. It is in development and not for sale yet.', link: ['Get updates', 'contact.html?plan=visualize&trade=Home%20builder&reason=Product%20updates'], next: ['viswhen', 'builder'] },
+  { id: 'vissame', q: 'Are the home pictures exact?', words: ['exact', 'rendering', 'realistic', 'photoreal', 'real home', 'picture', 'pictures', 'look the same', 'concept'], answer: 'The homes on this site are concept renderings made from our sample plan. Furniture and planting are for illustration, and finishes are not photos of a named product.', link: ['Walk the sample home', 'visualize.html#sample-home'], next: ['builder', 'viswhen'] },
+  { id: 'together', q: 'Do the products work together?', words: ['together', 'bundle', 'both', 'connect', 'integrate', 'integration', 'combine', 'plan and build', 'standalone', 'on its own', 'separately', 'other software', 'existing software'], answer: 'Each product works on its own. PLAN is for bidding, and BUILD is the companion once you win the job. BUILD added to PLAN is $49/month for the first 10 customers.', link: ['See pricing', 'pricing.html'], next: ['price', 'which'] },
+  { id: 'leads', q: 'Do you provide leads?', words: ['lead', 'leads', 'territory', 'opportunity', 'opportunities', 'find work', 'win work', 'award', 'growth', 'growth plan'], answer: 'Not today. You bring your own leads to PLAN. A Growth plan with opportunity sourcing is planned. Lead volume and awards are never guaranteed.', link: ['See what is planned', 'pricing.html#growth-opportunities'], next: ['plan', 'price'] },
+  { id: 'privacy', q: 'Who can see my information?', words: ['privacy', 'private', 'secure', 'security', 'data', 'who can see', 'safe', 'confidential', 'pay rate'], answer: 'In BUILD, only administrators see pay, and customer links never show crew names, hours or messages. For a detailed security question, contact our team.', link: ['Contact us', 'contact.html?reason=Technical%20support'], next: ['extra', 'person'] },
+  { id: 'login', q: 'I can’t sign in', words: ['login', 'log in', 'sign in', 'signin', 'password', 'locked out', 'error', 'not working', 'broken', 'technical support', 'problem', 'bug'], answer: 'Use Sign in at the top of the page, then choose PLAN or BUILD. Still stuck? Tell our team which page you were on and what it said. Please never send a password or a code.', link: ['Get help', 'contact.html?reason=Technical%20support'], next: ['person'] },
+  { id: 'company', q: 'Who makes TradeFlow?', words: ['who makes', 'who owns', 'company', 'dualautomation', 'dual automation', 'who are you', 'owner', 'behind'], answer: 'TradeFlow AI 360 is powered by DualAutomation Technologies.', link: ['About us', 'about.html'], next: ['what', 'person'] },
+  { id: 'person', q: 'Talk to a person', words: ['human', 'person', 'sales', 'contact', 'call', 'email', 'phone number', 'support', 'help', 'talk', 'speak', 'representative', 'someone'], answer: 'Send our team a message. Tell us your trade and what you want to fix first.', link: ['Contact us', 'contact.html'], next: ['start', 'demo'] },
 ];
+// What each page suggests first.
+export const starters = { home: ['what', 'which', 'price', 'demo'], trade: ['build', 'extra', 'price', 'offline'], electrical: ['plan', 'takeoff', 'price', 'demo'], builder: ['builder', 'viswhen', 'vissame', 'demo'], pricing: ['price', 'included', 'yearly', 'billing'] };
+const clean = s => ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+export function find(question) { // the best answer, or the closest few when it is not clear
+  const q = clean(question); if (!q.trim()) return {};
+  const hits = knowledge.map(e => { let score = 0; const own = clean(e.q); if (own === q) score += 100; if (e.id === (/ visualize /.test(q) ? 'visprice' : 'price') && / (price|prices|pricing|cost|costs|how much|monthly) /.test(q)) score += 6; for (const w of e.words) { const c = clean(w).trim(); if (new RegExp(` ${c}(?:s|es|ed|ing)? `).test(q)) score += c.split(' ').length ** 2 * (c.length > 4 ? 1.2 : 1); } return { e, score }; }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+  if (!hits.length) return {}; if (hits.length === 1 || hits[0].score > hits[1].score) return { hit: hits[0].e };
+  return { choices: hits.filter(x => x.score === hits[0].score).slice(0, 4).map(x => x.e) };
+}
